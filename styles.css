@@ -2,14 +2,14 @@
    Design tokens
    ============================================================ */
 :root {
-  --ink: #171717;
-  --paper: #f5f5f4;
+  --ink: #16191a;
+  --paper: #f6f5f2;
   --paper-raised: #ffffff;
-  --accent: #0f6fff;
+  --accent: #1f8a5f;
   --accent-ink: #ffffff;
-  --muted: #6b6b6b;
-  --line: #e2e2e0;
-  --shadow: rgba(23, 23, 23, 0.08);
+  --muted: #6f7472;
+  --line: #e2e0da;
+  --shadow: rgba(22, 25, 26, 0.08);
 
   --font-display: "Archivo", system-ui, -apple-system, sans-serif;
   --font-body: "Work Sans", system-ui, -apple-system, sans-serif;
@@ -27,25 +27,25 @@
 }
 
 :root[data-theme="dark"] {
-  --ink: #f0f0ef;
-  --paper: #151515;
-  --paper-raised: #1e1e1e;
-  --accent: #4d94ff;
-  --accent-ink: #05101f;
-  --muted: #9a9a9a;
-  --line: #2d2d2c;
+  --ink: #f0efe9;
+  --paper: #101213;
+  --paper-raised: #191c1d;
+  --accent: #3ecf8e;
+  --accent-ink: #06180f;
+  --muted: #9a9d9a;
+  --line: #262a2a;
   --shadow: rgba(0, 0, 0, 0.4);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --ink: #f0f0ef;
-    --paper: #151515;
-    --paper-raised: #1e1e1e;
-    --accent: #4d94ff;
-    --accent-ink: #05101f;
-    --muted: #9a9a9a;
-    --line: #2d2d2c;
+    --ink: #f0efe9;
+    --paper: #101213;
+    --paper-raised: #191c1d;
+    --accent: #3ecf8e;
+    --accent-ink: #06180f;
+    --muted: #9a9d9a;
+    --line: #262a2a;
     --shadow: rgba(0, 0, 0, 0.4);
   }
 }
@@ -100,8 +100,29 @@ img, svg, canvas { display: block; max-width: 100%; }
 .section {
   padding: var(--gap-xl) max(24px, calc((100vw - 1080px) / 2));
   border-top: 1px solid var(--line);
+  background: var(--paper);
+  transition: background 0.4s var(--ease), color 0.4s var(--ease);
 }
 .section-inner { max-width: 1080px; margin: 0 auto; }
+
+/* "Rooms": each section sits at a subtly different tone, so scrolling
+   from one to the next reads as moving between distinct spaces rather
+   than one continuous page. Contact closes on a deliberately dramatic
+   shift -- a real change of room, not just another section. */
+#experience { background: color-mix(in srgb, var(--paper) 96%, var(--ink) 4%); }
+#projects { background: color-mix(in srgb, var(--paper) 96%, var(--ink) 4%); }
+#contact {
+  background: var(--ink);
+  color: var(--paper);
+  border-top-color: color-mix(in srgb, var(--paper) 15%, transparent);
+}
+#contact .eyebrow { color: var(--accent); }
+#contact .contact-link { color: var(--paper); }
+#contact .icon { border-color: color-mix(in srgb, var(--paper) 22%, transparent); }
+#contact .contact-link:hover .icon {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--paper) 8%, transparent);
+}
 .section-head { margin-bottom: var(--gap-lg); display: flex; flex-direction: column; gap: 6px; }
 .section-head h2 { font-size: clamp(28px, 4vw, 38px); }
 
@@ -160,10 +181,12 @@ img, svg, canvas { display: block; max-width: 100%; }
   font-size: 14px;
   font-weight: 500;
   color: var(--muted);
-  transition: color 0.2s;
+  transition: color 0.2s, transform 0.15s var(--ease);
   position: relative;
   padding-bottom: 3px;
+  display: inline-block;
 }
+.nav-links a:active { transform: scale(0.94); }
 .nav-links a::after {
   content: "";
   position: absolute;
@@ -212,7 +235,10 @@ img, svg, canvas { display: block; max-width: 100%; }
   justify-content: center;
   cursor: pointer;
   flex: none;
+  transition: transform 0.2s var(--ease), border-color 0.2s;
 }
+.nav-mobile-toggle:hover { border-color: var(--accent); }
+.nav-mobile-toggle:active { transform: scale(0.88); }
 .nav-mobile-toggle span,
 .nav-mobile-toggle span::before,
 .nav-mobile-toggle span::after {
@@ -517,9 +543,10 @@ img, svg, canvas { display: block; max-width: 100%; }
   gap: 5px;
   border-bottom: 1px solid var(--line);
   padding-bottom: 1px;
-  transition: border-color 0.2s, color 0.2s;
+  transition: border-color 0.2s, color 0.2s, transform 0.15s var(--ease);
 }
 .project-links a:hover { color: var(--accent); border-color: var(--accent); }
+.project-links a:active { transform: scale(0.95); }
 
 /* ============================================================
    Contact
@@ -552,19 +579,21 @@ img, svg, canvas { display: block; max-width: 100%; }
   font-size: 28px;
 }
 .contact-link:hover .icon { border-color: var(--accent); color: var(--accent); background: var(--paper-raised); transform: translateY(-3px); }
+.contact-link:active .icon { transform: scale(0.9); }
 
 /* ============================================================
    Footer
    ============================================================ */
 .footer {
   padding: var(--gap-lg) max(24px, calc((100vw - 1080px) / 2));
-  border-top: 1px solid var(--line);
+  border-top: 1px solid color-mix(in srgb, var(--paper) 12%, transparent);
   display: flex;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 10px;
   font-size: 13px;
-  color: var(--muted);
+  background: var(--ink);
+  color: color-mix(in srgb, var(--paper) 55%, transparent);
 }
 
 /* ============================================================
