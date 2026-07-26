@@ -21,8 +21,14 @@ function applyTheme(theme) {
 
 toggleBtn.addEventListener("click", () => {
   const current = root.getAttribute("data-theme");
+  toggleBtn.classList.add("spin");
+  setTimeout(() => toggleBtn.classList.remove("spin"), 420);
   applyTheme(current === "dark" ? "light" : "dark");
 });
+
+// Soft entrance: theme is already applied above, so this can't flash the
+// wrong theme -- just gives the page a beat to settle in on first paint.
+requestAnimationFrame(() => document.body.classList.add("loaded"));
 
 // ── Magnetic hero buttons ───────────────────────────────────────────
 // Desktop-only tactile touch: buttons nudge slightly toward the cursor
