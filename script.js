@@ -24,6 +24,24 @@ toggleBtn.addEventListener("click", () => {
   applyTheme(current === "dark" ? "light" : "dark");
 });
 
+// ── Magnetic hero buttons ───────────────────────────────────────────
+// Desktop-only tactile touch: buttons nudge slightly toward the cursor
+// within a small radius, and settle back on mouseleave.
+if (window.matchMedia("(pointer: fine)").matches && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  document.querySelectorAll("[data-magnetic]").forEach((el) => {
+    const strength = 14;
+    el.addEventListener("mousemove", (e) => {
+      const rect = el.getBoundingClientRect();
+      const x = e.clientX - rect.left - rect.width / 2;
+      const y = e.clientY - rect.top - rect.height / 2;
+      el.style.transform = `translate(${(x / rect.width) * strength}px, ${(y / rect.height) * strength}px)`;
+    });
+    el.addEventListener("mouseleave", () => {
+      el.style.transform = "";
+    });
+  });
+}
+
 // ── Mobile nav menu ──────────────────────────────────────────────────
 const navEl = document.getElementById("nav");
 const navMobileToggle = document.getElementById("nav-mobile-toggle");

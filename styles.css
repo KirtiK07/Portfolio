@@ -227,11 +227,12 @@ img, svg, canvas { display: block; max-width: 100%; }
 }
 .hero h1 {
   font-size: clamp(38px, 6.4vw, 68px);
-  line-height: 1.05;
-  max-width: 15ch;
+  line-height: 1.08;
+  max-width: 16ch;
 }
+.hero h1 span { display: block; }
 .hero h1 em {
-  font-style: italic;
+  font-style: normal;
   color: var(--accent);
 }
 .hero-tagline {
@@ -252,6 +253,51 @@ img, svg, canvas { display: block; max-width: 100%; }
   display: flex;
   flex-wrap: wrap;
   gap: var(--gap-sm);
+}
+
+/* On-load stagger: the hero is above the fold, so this runs on page
+   load rather than on scroll (that's what .reveal/IntersectionObserver
+   is for, further down the page). */
+.hero .reveal-line {
+  opacity: 0;
+  animation: hero-rise 0.8s var(--ease) forwards;
+  animation-delay: calc(var(--d, 0) * 100ms + 100ms);
+}
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero .reveal-line { animation: none; opacity: 1; }
+}
+
+.hero-scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: 32px;
+  transform: translateX(-50%);
+  width: 28px; height: 44px;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  display: flex;
+  justify-content: center;
+  padding-top: 8px;
+  text-decoration: none;
+  transition: border-color 0.25s;
+}
+.hero-scroll-cue:hover { border-color: var(--accent); }
+.hero-scroll-cue span {
+  width: 4px; height: 8px;
+  border-radius: 2px;
+  background: var(--muted);
+  animation: scroll-dot 1.8s ease-in-out infinite;
+}
+@keyframes scroll-dot {
+  0%, 100% { transform: translateY(0); opacity: 1; }
+  50% { transform: translateY(10px); opacity: 0.25; }
+}
+@media (max-width: 760px), (prefers-reduced-motion: reduce) {
+  .hero-scroll-cue { display: none; }
 }
 
 /* ============================================================
