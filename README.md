@@ -2,21 +2,37 @@
 
 Personal portfolio site for Kirti Kolare — Data Science & AI/ML.
 
-Plain HTML/CSS/JS, no build step, no dependencies. Project data in the Projects section is pulled from real GitHub repos (descriptions/READMEs/code), not hand-written.
+React + Tailwind CSS + Framer Motion, built with Vite. An "inference dashboard" aesthetic rather than a resume scroll: a typewriter hero, an interactive node-graph pipeline animation (also used as the hero backdrop), an orbit-layout skills section, and project cards whose hover state shows a short "how it works" flow instead of a static screenshot. All content in `src/data/content.js` is sourced from the actual résumé and the real GitHub repos it describes — nothing invented.
 
 ## Structure
 
 ```
-index.html      — all page content
-styles.css       — design tokens, layout, light/dark theme
-script.js        — theme toggle, scroll reveals, hero canvas animation
-assets/resume.pdf — résumé, wired to the "Download résumé" button
+src/
+├── data/content.js        — single source of truth for all copy/projects
+├── hooks/useTypewriter.js
+└── components/
+    ├── Nav.jsx, Hero.jsx, PipelineAnimation.jsx
+    ├── About.jsx, Experience.jsx, Skills.jsx
+    ├── Projects.jsx, ProjectCard.jsx, MiniFlow.jsx
+    └── Contact.jsx, Footer.jsx
+public/
+├── resume.pdf, favicon.svg, og-image.svg
 ```
 
-## Local preview
+## Local development
 
-Just open `index.html` in a browser — no server or build step required.
+```bash
+npm install
+npm run dev
+```
+
+## Build
+
+```bash
+npm run build   # outputs to dist/
+npm run preview # serve the production build locally
+```
 
 ## Deploy
 
-Static site, deploys as-is on Vercel/Netlify/GitHub Pages with zero configuration.
+Vite static build, deploys on Vercel with zero configuration (auto-detected).
