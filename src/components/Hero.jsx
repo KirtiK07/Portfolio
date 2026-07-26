@@ -1,7 +1,6 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { useTypewriter } from "../hooks/useTypewriter";
 import { profile, typewriterPhrases } from "../data/content";
-import PipelineAnimation from "./PipelineAnimation";
 
 export default function Hero() {
   const prefersReducedMotion = useReducedMotion();
@@ -9,8 +8,6 @@ export default function Hero() {
 
   return (
     <header id="top" className="relative overflow-hidden border-b border-line">
-      <PipelineAnimation className="absolute inset-0 opacity-40 pointer-events-none" />
-
       <div className="relative max-w-6xl mx-auto px-6 pt-28 pb-32 md:pt-40 md:pb-44">
         <motion.p
           initial={{ opacity: 0, y: 12 }}
@@ -63,7 +60,9 @@ export default function Hero() {
             Résumé
           </a>
           <a
-            href={`mailto:${profile.email}`}
+            href={`https://mail.google.com/mail/?view=cm&fs=1&to=${profile.email}`}
+            target="_blank"
+            rel="noopener noreferrer"
             className="px-6 py-3 rounded-md border border-line text-text font-mono text-sm hover:border-accent hover:text-accent hover:-translate-y-0.5 active:scale-95 transition-all"
           >
             Say Hello
