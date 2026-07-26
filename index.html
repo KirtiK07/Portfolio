@@ -26,12 +26,12 @@
 </nav>
 
 <header class="hero" id="top">
-  <canvas id="hero-canvas"></canvas>
+  <div class="hero-glow" aria-hidden="true"></div>
   <div class="hero-inner">
     <span class="eyebrow">Data Science &amp; AI/ML Engineer</span>
     <h1>Turning natural language into <em>structured, working systems.</em></h1>
     <p class="hero-tagline">LLM Applications · Python · Vector Search &amp; NLP · Pune, Maharashtra</p>
-    <p class="hero-lede">I build tools that sit between plain English and real infrastructure — SQL engines, code reviewers, schema generators — shipped end-to-end, not just prototyped.</p>
+    <p class="hero-lede">I build tools that turn plain English into working systems — a natural-language SQL tool, an AI code reviewer, a schema generator — each one built, deployed, and actually usable, not just prototyped.</p>
     <div class="hero-cta">
       <a href="#projects" class="btn btn-primary">View my work</a>
       <a href="assets/resume.pdf" class="btn btn-ghost" download>Download résumé</a>
@@ -173,7 +173,7 @@
 
       <article class="project-card reveal">
         <h3>QueryPal</h3>
-        <p>Ask a database questions in plain English and get back validated SQL, a results table, and an auto-picked chart. Multi-tenant: every account gets its own isolated Postgres schema, with an independent safety validator that blocks anything but a read.</p>
+        <p>Ask your database a question in plain English and get back validated SQL, a results table, and an auto-picked chart. Multi-tenant: every account gets its own isolated Postgres schema, with an independent safety validator that blocks anything but a read.</p>
         <div class="project-stack"><span>Streamlit</span><span>LangChain</span><span>Groq Llama 3.3</span><span>Supabase</span><span>Plotly</span></div>
         <div class="project-links">
           <a href="https://github.com/KirtiK07/QueryPal" target="_blank" rel="noopener">GitHub ↗</a>
@@ -183,7 +183,7 @@
 
       <article class="project-card reveal">
         <h3>CodeSense AI</h3>
-        <p>A multi-language code review platform pairing a trained ML defect-risk model with an independent LLM reviewer. The Random Forest classifier is trained on 10,885 real NASA JM1 software modules (0.783 accuracy, 0.731 ROC-AUC), with SMOTE applied only to training data so evaluation still reflects real-world class imbalance.</p>
+        <p>A multi-language code review platform pairing a trained ML defect-risk model with an independent LLM reviewer. The Random Forest model is trained on 10,885 real NASA software modules to flag code likely to contain defects — in testing it classifies correctly about 78 times out of 100, with SMOTE used only on training data so that number isn't inflated by the dataset's natural class imbalance.</p>
         <div class="project-stack"><span>scikit-learn</span><span>imbalanced-learn</span><span>Gemini API</span><span>Radon / Lizard</span><span>Streamlit</span></div>
         <div class="project-links">
           <a href="https://github.com/KirtiK07/CodeSense-AI" target="_blank" rel="noopener">GitHub ↗</a>
