@@ -26,7 +26,7 @@
 </nav>
 
 <header class="hero" id="top">
-  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="hero-block" aria-hidden="true"></div>
   <div class="hero-inner">
     <span class="eyebrow">Data Science &amp; AI/ML Engineer</span>
     <h1>Turning natural language into <em>structured, working systems.</em></h1>
@@ -169,9 +169,11 @@
       <span class="eyebrow">Projects</span>
       <h2>Things I've actually shipped</h2>
     </div>
-    <div class="project-grid">
+    <p class="project-subhead">Featured — live, deployed, in active use</p>
+    <div class="project-grid project-grid--featured">
 
-      <article class="project-card reveal">
+      <article class="project-card featured reveal">
+        <span class="live-badge">Live</span>
         <h3>QueryPal</h3>
         <p>Ask your database a question in plain English and get back validated SQL, a results table, and an auto-picked chart. Multi-tenant: every account gets its own isolated Postgres schema, with an independent safety validator that blocks anything but a read.</p>
         <div class="project-stack"><span>Streamlit</span><span>LangChain</span><span>Groq Llama 3.3</span><span>Supabase</span><span>Plotly</span></div>
@@ -181,7 +183,8 @@
         </div>
       </article>
 
-      <article class="project-card reveal">
+      <article class="project-card featured reveal">
+        <span class="live-badge">Live</span>
         <h3>CodeSense AI</h3>
         <p>A multi-language code review platform pairing a trained ML defect-risk model with an independent LLM reviewer. The Random Forest model is trained on 10,885 real NASA software modules to flag code likely to contain defects — in testing it classifies correctly about 78 times out of 100, with SMOTE used only on training data so that number isn't inflated by the dataset's natural class imbalance.</p>
         <div class="project-stack"><span>scikit-learn</span><span>imbalanced-learn</span><span>Gemini API</span><span>Radon / Lizard</span><span>Streamlit</span></div>
@@ -190,6 +193,10 @@
           <a href="https://codesense-ai-46bajkw35e5m7xtpvwtwvj.streamlit.app/" target="_blank" rel="noopener">Live demo ↗</a>
         </div>
       </article>
+    </div>
+
+    <p class="project-subhead">More projects</p>
+    <div class="project-grid project-grid--secondary">
 
       <article class="project-card reveal">
         <h3>Semantic Vector Search Engine</h3>
