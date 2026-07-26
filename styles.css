@@ -2,18 +2,18 @@
    Design tokens
    ============================================================ */
 :root {
-  --ink: #14120f;
-  --paper: #f5f1e8;
+  --ink: #1f2224;
+  --paper: #faf9f7;
   --paper-raised: #ffffff;
-  --accent: #d6401f;
+  --accent: #3b5f8a;
   --accent-ink: #ffffff;
-  --muted: #736b5e;
-  --line: #e0d8c8;
-  --shadow: rgba(20, 18, 15, 0.1);
+  --muted: #6b6f73;
+  --line: #e4e2de;
+  --shadow: rgba(31, 34, 36, 0.08);
 
-  --font-display: "Fraunces", ui-serif, Georgia, serif;
-  --font-body: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
+  --font-display: "Archivo", system-ui, -apple-system, sans-serif;
+  --font-body: "Work Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "Archivo", system-ui, -apple-system, sans-serif;
 
   --measure: 62ch;
   --gap-xs: 8px;
@@ -27,25 +27,25 @@
 }
 
 :root[data-theme="dark"] {
-  --ink: #f2ede1;
-  --paper: #14100c;
-  --paper-raised: #1e1812;
-  --accent: #ff6b42;
-  --accent-ink: #1a0700;
-  --muted: #a89c88;
-  --line: #332a1f;
+  --ink: #edeeee;
+  --paper: #17191b;
+  --paper-raised: #202325;
+  --accent: #7ea6d4;
+  --accent-ink: #0d1a26;
+  --muted: #9a9ea2;
+  --line: #303436;
   --shadow: rgba(0, 0, 0, 0.4);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --ink: #f2ede1;
-    --paper: #14100c;
-    --paper-raised: #1e1812;
-    --accent: #ff6b42;
-    --accent-ink: #1a0700;
-    --muted: #a89c88;
-    --line: #332a1f;
+    --ink: #edeeee;
+    --paper: #17191b;
+    --paper-raised: #202325;
+    --accent: #7ea6d4;
+    --accent-ink: #0d1a26;
+    --muted: #9a9ea2;
+    --line: #303436;
     --shadow: rgba(0, 0, 0, 0.4);
   }
 }
@@ -141,10 +141,26 @@ img, svg, canvas { display: block; max-width: 100%; }
 .nav-links a {
   text-decoration: none;
   font-size: 14px;
+  font-weight: 500;
   color: var(--muted);
   transition: color 0.2s;
+  position: relative;
+  padding-bottom: 3px;
 }
-.nav-links a:hover { color: var(--accent); }
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 100%;
+  bottom: 0;
+  height: 2px;
+  background: var(--accent);
+  transition: right 0.25s var(--ease);
+}
+.nav-links a:hover { color: var(--ink); }
+.nav-links a.active { color: var(--accent); }
+.nav-links a.active::after { right: 0; }
+
+.nav-right { display: flex; align-items: center; gap: 12px; }
 .theme-toggle {
   border: 1px solid var(--line);
   background: var(--paper-raised);
@@ -157,9 +173,38 @@ img, svg, canvas { display: block; max-width: 100%; }
   cursor: pointer;
   font-size: 15px;
   transition: border-color 0.2s;
+  flex: none;
 }
 .theme-toggle:hover { border-color: var(--accent); }
-.nav-mobile-toggle { display: none; }
+
+.nav-mobile-toggle {
+  display: none;
+  border: 1px solid var(--line);
+  background: var(--paper-raised);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex: none;
+}
+.nav-mobile-toggle span,
+.nav-mobile-toggle span::before,
+.nav-mobile-toggle span::after {
+  content: "";
+  display: block;
+  width: 15px;
+  height: 2px;
+  background: var(--ink);
+  position: relative;
+  transition: transform 0.25s var(--ease), opacity 0.2s;
+}
+.nav-mobile-toggle span::before { position: absolute; top: -5px; }
+.nav-mobile-toggle span::after { position: absolute; top: 5px; }
+.nav.menu-open .nav-mobile-toggle span { background: transparent; }
+.nav.menu-open .nav-mobile-toggle span::before { transform: translateY(5px) rotate(45deg); }
+.nav.menu-open .nav-mobile-toggle span::after { transform: translateY(-5px) rotate(-45deg); }
 
 /* ============================================================
    Hero
@@ -171,17 +216,14 @@ img, svg, canvas { display: block; max-width: 100%; }
 }
 .hero-inner { position: relative; z-index: 1; max-width: 1080px; margin: 0 auto; }
 
-/* A flat, offset color block behind the headline — poster/stamp treatment,
-   deliberately not a blurred gradient glow. */
-.hero-block {
-  position: absolute;
-  top: 8%;
-  right: max(-40px, calc((100vw - 1080px) / -2 - 20px));
-  width: min(46vw, 480px);
-  height: min(46vw, 480px);
+/* Restraint is the concept here: no background graphic at all, just a thin
+   accent rule to mark the start of the page — the accent stays reserved
+   for links and small highlights throughout, not a big shape. */
+.hero-rule {
+  width: 46px;
+  height: 3px;
   background: var(--accent);
-  z-index: 0;
-  clip-path: polygon(18% 0%, 100% 0%, 100% 100%, 0% 82%);
+  margin-bottom: var(--gap-sm);
 }
 .hero h1 {
   font-size: clamp(38px, 6.4vw, 68px);
@@ -374,10 +416,12 @@ img, svg, canvas { display: block; max-width: 100%; }
 .project-stack span {
   font-family: var(--font-mono);
   font-size: 11px;
+  font-weight: 500;
   padding: 3px 8px;
-  border-radius: 6px;
-  background: color-mix(in srgb, var(--accent) 14%, transparent);
-  color: var(--accent);
+  border-radius: 4px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  color: var(--muted);
 }
 .project-links { display: flex; gap: var(--gap-sm); margin-top: 4px; }
 .project-links a {
@@ -445,10 +489,28 @@ img, svg, canvas { display: block; max-width: 100%; }
    ============================================================ */
 @media (max-width: 760px) {
   .about-grid { grid-template-columns: 1fr; gap: var(--gap-lg); }
-  .nav-links { display: none; }
   .section { padding: var(--gap-lg) 20px; }
   .timeline-head { flex-direction: column; }
   .education-item { flex-direction: column; gap: 2px; }
   .project-grid--featured, .project-grid--secondary { grid-template-columns: 1fr; }
-  .hero-block { width: 60vw; height: 60vw; opacity: 0.85; }
+
+  .nav-mobile-toggle { display: flex; }
+  .nav-links {
+    position: absolute;
+    top: 100%; left: 0; right: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    padding: 8px 20px 16px;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s var(--ease);
+  }
+  .nav.menu-open .nav-links {
+    max-height: 320px;
+  }
+  .nav-links a { display: block; padding: 10px 0; width: 100%; }
+  .nav-links a::after { display: none; }
 }

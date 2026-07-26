@@ -24,6 +24,44 @@ toggleBtn.addEventListener("click", () => {
   applyTheme(current === "dark" ? "light" : "dark");
 });
 
+// ── Mobile nav menu ──────────────────────────────────────────────────
+const navEl = document.getElementById("nav");
+const navMobileToggle = document.getElementById("nav-mobile-toggle");
+const navLinksEl = document.getElementById("nav-links");
+
+navMobileToggle.addEventListener("click", () => {
+  const isOpen = navEl.classList.toggle("menu-open");
+  navMobileToggle.setAttribute("aria-expanded", String(isOpen));
+});
+navLinksEl.querySelectorAll("a").forEach((link) => {
+  link.addEventListener("click", () => {
+    navEl.classList.remove("menu-open");
+    navMobileToggle.setAttribute("aria-expanded", "false");
+  });
+});
+
+// ── Active-section nav highlighting (wayfinding) ────────────────────
+const sectionIds = ["about", "experience", "skills", "projects", "contact"];
+const sections = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
+const navLinkFor = (id) => navLinksEl.querySelector(`a[data-section="${id}"]`);
+
+if ("IntersectionObserver" in window && sections.length) {
+  const spy = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        const link = navLinkFor(entry.target.id);
+        if (!link) return;
+        if (entry.isIntersecting) {
+          navLinksEl.querySelectorAll("a").forEach((a) => a.classList.remove("active"));
+          link.classList.add("active");
+        }
+      });
+    },
+    { rootMargin: "-45% 0px -50% 0px", threshold: 0 }
+  );
+  sections.forEach((s) => spy.observe(s));
+}
+
 // ── Scroll-reveal ────────────────────────────────────────────────────
 const revealTargets = document.querySelectorAll(".reveal");
 if ("IntersectionObserver" in window) {
