@@ -8,7 +8,7 @@ The repo is connected to Vercel, so **every push to `main` redeploys the live si
 
 | To change… | Edit |
 | --- | --- |
-| Resume PDF (download buttons) | Replace `public/KirtiKolare_Resume.pdf` — keep the same filename |
+| Resume PDF (download buttons) | Replace `public/KIRTI_KOLARE_Resume.pdf` — keep the same filename |
 | About text, skills, experience, education, publication | `src/data.js` |
 | Projects (add / remove / reorder, live + GitHub links) | `projects` array in `src/data.js` |
 

@@ -5,14 +5,36 @@ import { SectionHead } from "./Motion";
 import { profile } from "../data";
 
 export default function Contact() {
-  const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const empty = { name: "", email: "", message: "", _honey: "" };
+  const [form, setForm] = useState(empty);
+  const [status, setStatus] = useState("idle"); // idle | sending | sent | error
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
 
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault();
-    const subject = encodeURIComponent(`Portfolio enquiry from ${form.name}`);
-    const body = encodeURIComponent(`${form.message}\n\n— ${form.name} (${form.email})`);
-    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
+    if (form._honey) return; // a bot filled the hidden field
+    setStatus("sending");
+    try {
+      const res = await fetch(`https://formsubmit.co/ajax/${profile.formEmail}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          name: form.name,
+          email: form.email,
+          message: form.message,
+          _subject: `Portfolio message from ${form.name}`,
+          _replyto: form.email,
+          _template: "table",
+          _captcha: "false",
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || String(data.success) !== "true") throw new Error(data.message || "Failed");
+      setStatus("sent");
+      setForm(empty);
+    } catch {
+      setStatus("error");
+    }
   };
 
   const input = "w-full rounded-xl bg-night/80 border border-white/10 px-5 py-4 text-white placeholder:text-muted/60 outline-none focus:border-accent transition";
@@ -38,9 +60,21 @@ export default function Contact() {
               <span className="text-white font-medium">Message</span>
               <textarea required rows={5} value={form.message} onChange={set("message")} placeholder="Tell me about the role or project" className={input} />
             </label>
-            <button className="self-start rounded-xl bg-accent px-8 py-3 font-semibold text-white shadow-[0_10px_40px_-10px_#8b5cf6] hover:bg-violet-500 transition">
-              Send
-            </button>
+            <input type="text" tabIndex={-1} autoComplete="off" value={form._honey} onChange={set("_honey")} className="hidden" aria-hidden="true" />
+            <div className="flex flex-wrap items-center gap-4">
+              <button disabled={status === "sending"} className="rounded-xl bg-accent px-8 py-3 font-semibold text-white shadow-[0_10px_40px_-10px_#8b5cf6] hover:bg-violet-500 transition disabled:opacity-60">
+                {status === "sending" ? "Sending…" : "Send"}
+              </button>
+              <p role="status" aria-live="polite" className="text-sm">
+                {status === "sent" && <span className="text-emerald-300">Thanks! Your message is on its way. I'll reply soon.</span>}
+                {status === "error" && (
+                  <span className="text-rose-300">
+                    Couldn't send right now. Please email me at{" "}
+                    <a className="underline" href={`mailto:${profile.email}`}>{profile.email}</a>.
+                  </span>
+                )}
+              </p>
+            </div>
           </form>
         </motion.div>
 

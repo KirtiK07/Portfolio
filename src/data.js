@@ -10,10 +10,13 @@ export const profile = {
   role: "AI/ML Engineer",
   location: "Pune, Maharashtra, India",
   email: "kirti.kolare.work@gmail.com",
+  // Where contact-form messages are delivered (via formsubmit.co). After activating,
+  // you can replace this with the random alias FormSubmit emails you, to hide your address.
+  formEmail: "kirti.kolare.work@gmail.com",
   linkedin: "https://www.linkedin.com/in/kirtikolare",
   github: "https://github.com/KirtiK07",
   // Keep the filename the same when you replace your resume in /public
-  resume: "/KirtiKolare_Resume.pdf",
+  resume: "/KIRTI_KOLARE_Resume.pdf",
   tagline:
     "I build end-to-end AI systems — from data and model training to LLM applications served through APIs, each benchmarked against a baseline.",
   about:

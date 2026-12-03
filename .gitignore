@@ -3,5 +3,9 @@ dist
 .vercel
 .env*
 
-# original copy; the site serves public/KirtiKolare_Resume.pdf
+# original copy; the site serves public/KIRTI_KOLARE_Resume.pdf
 /KirtiKolare_Resume.pdf
+/KIRTI_KOLARE_Resume.pdf
+
+.vercel
+.env*
