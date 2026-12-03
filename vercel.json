@@ -1,0 +1,6 @@
+{
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "rewrites": [{ "source": "/resume.pdf", "destination": "/KirtiKolare_Resume.pdf" }]
+}

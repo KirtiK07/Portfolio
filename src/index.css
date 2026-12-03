@@ -1,51 +1,36 @@
-@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-@theme {
-  --color-ink: #0a0d10;
-  --color-panel: #12161a;
-  --color-panel-raised: #171c21;
-  --color-text: #e7ecef;
-  --color-muted: #8b95a1;
-  --color-line: #1f262c;
-  --color-accent: #22d8f0;
-  --color-accent-dim: #22d8f033;
+html { scroll-behavior: smooth; }
+body { @apply bg-night text-white font-sans antialiased; }
+::selection { background: #8b5cf6; color: #fff; }
 
-  --font-sans: 'Sora', system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', monospace;
+.section-pad { @apply max-w-6xl mx-auto px-5 sm:px-10 py-20 sm:py-24; }
+.eyebrow { @apply text-sm sm:text-base uppercase tracking-[0.2em] text-muted; }
+.heading { @apply text-white font-black text-4xl sm:text-5xl md:text-6xl mt-2; }
+
+.hero-glow {
+  background:
+    radial-gradient(60% 50% at 20% 20%, rgba(139, 92, 246, 0.35), transparent 70%),
+    radial-gradient(40% 40% at 85% 30%, rgba(34, 211, 238, 0.18), transparent 70%);
 }
-
-html {
-  scroll-behavior: smooth;
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
 }
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
+.gradient-border {
+  background: linear-gradient(135deg, #22d3ee, #8b5cf6 55%, #ec4899);
 }
-
-body {
-  margin: 0;
-  background: var(--color-ink);
-  color: var(--color-text);
-  font-family: var(--font-sans);
+.text-gradient {
+  background: linear-gradient(90deg, #a78bfa, #22d3ee);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
 }
-
-::selection {
-  background: var(--color-accent);
-  color: var(--color-ink);
-}
-
-/* Thin, dark-native scrollbar -- matches the dashboard feel instead of
-   a default light OS scrollbar clashing with the theme. */
-::-webkit-scrollbar { width: 10px; }
-::-webkit-scrollbar-track { background: var(--color-ink); }
-::-webkit-scrollbar-thumb { background: var(--color-line); border-radius: 999px; }
-::-webkit-scrollbar-thumb:hover { background: var(--color-accent); }
+.tag-violet { color: #c4b5fd; }
+.tag-cyan { color: #67e8f9; }
+.tag-pink { color: #f9a8d4; }
+.tag-green { color: #86efac; }
+.tag-amber { color: #fcd34d; }
